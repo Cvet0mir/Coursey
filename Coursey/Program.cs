@@ -1,5 +1,8 @@
+using Coursey.Data;
 using Coursey.Services;
 using Coursey.Services.Interfaces;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Coursey
@@ -15,8 +18,11 @@ namespace Coursey
             builder.Services.AddScoped<ITeacherService, TeacherService>();
             builder.Services.AddScoped<ICourseService, CourseService>();
             builder.Services.AddScoped<IStudentService, StudentService>();
+            builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+                .AddEntityFrameworkStores<CourseyDbContext>()
+                .AddDefaultTokenProviders();
 
-            builder.Services.AddDbContext<Coursey.Data.CourseyDbContext>(options =>
+            builder.Services.AddDbContext<CourseyDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
@@ -35,6 +41,7 @@ namespace Coursey
             app.UseRouting();
 
             app.UseAuthorization();
+            app.UseAuthentication();
 
             app.MapControllerRoute(
                 name: "default",
