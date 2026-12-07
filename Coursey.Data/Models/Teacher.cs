@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Data_Hospital_Manager.Entities;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -37,5 +38,9 @@ namespace Coursey.Data.Models
         public int Age { get; set; }
 
         public virtual ICollection<Course> Courses { get; set; } = new List<Course>();
+
+        public Guid? UserId { get; set; }
+
+        public User? User { get; set; }
     }
 }

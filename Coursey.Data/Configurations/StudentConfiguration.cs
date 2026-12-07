@@ -8,6 +8,11 @@ namespace Coursey.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Student> builder)
         {
+            builder.HasOne(p => p.User)
+                .WithOne(u => u.Student)
+                .HasForeignKey<Student>(p => p.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasData(
                 new Student
                 {

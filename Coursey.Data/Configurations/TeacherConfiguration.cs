@@ -1,6 +1,7 @@
 ﻿using Coursey.Data.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System.Numerics;
 
 namespace Coursey.Data.Configurations
 {
@@ -8,6 +9,11 @@ namespace Coursey.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Teacher> builder)
         {
+            builder.HasOne(d => d.User)
+                .WithOne(u => u.Teacher)
+                .HasForeignKey<Teacher>(d => d.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasData(
                 new Teacher
                 {
