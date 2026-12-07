@@ -1,4 +1,4 @@
-﻿using Data_Hospital_Manager.Entities;
+﻿using Coursey.Data.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;

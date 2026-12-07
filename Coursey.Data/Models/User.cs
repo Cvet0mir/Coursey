@@ -8,7 +8,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Data_Hospital_Manager.Entities
+namespace Coursey.Data.Models
 {
     public class User : IdentityUser<Guid>
     {

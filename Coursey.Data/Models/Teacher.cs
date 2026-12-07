@@ -1,4 +1,4 @@
-﻿using Data_Hospital_Manager.Entities;
+﻿using Coursey.Data.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
